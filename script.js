@@ -285,9 +285,9 @@ document.querySelectorAll('.diagnostic-option').forEach((button) => button.addEv
 // in quel caso il pulsante mostra la finestra "canale in arrivo".
 // ---------------------------------------------------------------------------
 const CONTACTS = {
-  whatsapp: '',   // solo cifre con prefisso internazionale, es. '393401234567'
+  whatsapp: '393347058479',   // solo cifre con prefisso internazionale, es. '393401234567'
   email: '',      // es. 'ciao@tuodominio.it'
-  instagram: '',  // nome utente senza @, es. 'tommaso.notaristefano'
+  instagram: 'notaristefanotommaso',  // nome utente senza @, es. 'tommaso.notaristefano'
   calendar: ''    // link completo della pagina di prenotazione Google Calendar
 };
 

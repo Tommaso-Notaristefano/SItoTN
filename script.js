@@ -253,31 +253,6 @@ if (!reducedMotion && matchMedia('(pointer:fine)').matches) {
   });
 }
 
-const diagnostics = {
-  identity: {
-    title: 'Posizionamento e codici riconoscibili',
-    text: 'Analizzerei promessa, pubblico, differenze reali e segnali visivi. Prima di aumentare la frequenza, dobbiamo rendere il brand più facile da riconoscere e raccontare.'
-  },
-  consistency: {
-    title: 'Sistema editoriale e produzione',
-    text: 'Costruirei rubriche, format e un flusso di lavoro sostenibile. Il problema non si risolve con più idee, ma con un processo che riduce attrito e improvvisazione.'
-  },
-  conversion: {
-    title: 'Percorso dal contenuto all’azione',
-    text: 'Verificherei offerta, messaggi, prove e call to action. Ogni contenuto deve aiutare il pubblico a fare un passo: capire, fidarsi, confrontare o contattare.'
-  },
-  ads: {
-    title: 'Obiettivo, creatività e misurazione',
-    text: 'Partirei dal risultato commerciale e ricostruirei campagna, pubblico, promessa e creatività. La piattaforma ottimizza bene soltanto quando la direzione è chiara.'
-  }
-};
-document.querySelectorAll('.diagnostic-option').forEach((button) => button.addEventListener('click', () => {
-  document.querySelectorAll('.diagnostic-option').forEach((item) => item.classList.remove('is-active'));
-  button.classList.add('is-active');
-  const result = diagnostics[button.dataset.diagnostic];
-  document.querySelector('#diagnostic-title').textContent = result.title;
-  document.querySelector('#diagnostic-text').textContent = result.text;
-}));
 
 // ---------------------------------------------------------------------------
 // CONTATTI — compila questi campi per attivare i pulsanti del sito.
@@ -304,6 +279,11 @@ const openChannel = (channel, text) => {
   else window.open(url, '_blank', 'noopener');
   return true;
 };
+
+document.querySelectorAll('.channel-link').forEach((button) => {
+  const link = contactLinks[button.dataset.channel];
+  if (!(link && link())) button.hidden = true;
+});
 
 const contactDialog = document.querySelector('#contact-dialog');
 document.querySelectorAll('.channel-link').forEach((button) => button.addEventListener('click', () => {
@@ -341,7 +321,3 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   contactDialog.showModal();
 });
 
-document.querySelector('.play-detail').addEventListener('click', () => {
-  document.querySelector('[data-diagnostic="consistency"]').click();
-  document.querySelector('.diagnostic').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-});

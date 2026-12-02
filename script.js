@@ -56,10 +56,10 @@ class SignalSphere {
     this.targetPointer = { x: 0, y: 0 };
     this.mode = 'strategy';
     this.palette = {
-      strategy: ['#ffb59e', '#f2eee5'],
-      content: ['#ff5d3a', '#f2eee5'],
-      distribution: ['#ff8a5c', '#f2eee5'],
-      data: ['#f2eee5', '#ffb59e']
+      strategy: ['#e6b9a2', '#efe6d8'],
+      content: ['#c8623f', '#efe6d8'],
+      distribution: ['#dd8a68', '#efe6d8'],
+      data: ['#efe6d8', '#e6b9a2']
     };
     this.points = this.makePoints();
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -136,7 +136,7 @@ class SignalSphere {
         const distance = Math.hypot(dx, dy);
         if (distance < Math.min(this.width, this.height) * .07 && Math.abs(first.z - second.z) < .36) {
           const opacity = Math.max(0, (1 - distance / (Math.min(this.width, this.height) * .07)) * .13 * this.alpha);
-          this.ctx.strokeStyle = `rgba(242,238,229,${opacity})`;
+          this.ctx.strokeStyle = `rgba(239,230,216,${opacity})`;
           this.ctx.beginPath();
           this.ctx.moveTo(first.x, first.y);
           this.ctx.lineTo(second.x, second.y);

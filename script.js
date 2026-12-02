@@ -56,10 +56,10 @@ class SignalSphere {
     this.targetPointer = { x: 0, y: 0 };
     this.mode = 'strategy';
     this.palette = {
-      strategy: ['#a9f7ce', '#f2eee5'],
+      strategy: ['#ffb59e', '#f2eee5'],
       content: ['#ff5d3a', '#f2eee5'],
-      distribution: ['#a9a5ff', '#f2eee5'],
-      data: ['#f2eee5', '#a9f7ce']
+      distribution: ['#ff8a5c', '#f2eee5'],
+      data: ['#f2eee5', '#ffb59e']
     };
     this.points = this.makePoints();
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -321,3 +321,32 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   contactDialog.showModal();
 });
 
+
+// ---------------------------------------------------------------------------
+// Movimento "keynote": header che si addensa, hero che si allontana,
+// immagini dei progetti che si espandono entrando nello schermo.
+// ---------------------------------------------------------------------------
+(() => {
+  const header = document.querySelector('.site-header');
+  const heroCopy = document.querySelector('.hero-copy');
+  const medias = [...document.querySelectorAll('.case-media')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    header.classList.toggle('is-scrolled', scrollY > 24);
+    if (reducedMotion) return;
+    const p = Math.min(Math.max(scrollY / innerHeight, 0), 1);
+    heroCopy.style.setProperty('--hero-shift', `${p * -60}px`);
+    heroCopy.style.setProperty('--hero-scale', String(1 - p * .06));
+    heroCopy.style.setProperty('--hero-fade', String(1 - p * .9));
+    medias.forEach((media) => {
+      const box = media.getBoundingClientRect();
+      const t = Math.min(Math.max((innerHeight - box.top) / (innerHeight * .9), 0), 1);
+      media.style.setProperty('--media-scale', String(.88 + t * .12));
+    });
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  update();
+})();

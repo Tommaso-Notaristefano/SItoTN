@@ -1084,3 +1084,49 @@ p { text-wrap: pretty; }
 .manifesto { padding: clamp(3rem, 5vw, 5rem) 0; }
 .manifesto-copy { margin-top: 2.2rem; }
 @media (max-width: 999px) { .manifesto-title { margin-top: 1.6rem; } }
+
+/* =====================================================================
+   SISTEMA (Quattro segnali): versione più leggera
+   ===================================================================== */
+.ribbon-status, .ribbon-path-signal { display: none; }
+.ribbon-path-guide { stroke: rgba(239,230,216,.08); stroke-width: 1.5; }
+.ribbon-path-live { stroke-width: 1.8; filter: none; }
+.ribbon-station { opacity: 1; filter: none; transform: none; background: #16130f; border-color: rgba(239,230,216,.07); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ribbon-station > * { transition: opacity .45s ease; }
+.ribbon-station:not(.is-active):not(.is-complete) > :not(.station-orbit) { opacity: .32; }
+.ribbon-station.is-complete > :not(.station-orbit) { opacity: .6; }
+.ribbon-station.is-active { transform: none; box-shadow: 0 1rem 2.4rem rgba(0,0,0,.3); }
+.station-orbit::before { display: none; }
+.ribbon-station:not(.is-active) .station-orbit { opacity: .4; }
+@media (max-width: 999px) {
+  .strategy-ribbon { inset: 3.4rem .9rem 3.4rem; }
+  .ribbon-station { width: 44%; min-height: 0; padding: .6rem .75rem; }
+  .ribbon-station:nth-of-type(1) { left: 0; top: 0; }
+  .ribbon-station:nth-of-type(2) { right: 0; left: auto; top: 26%; }
+  .ribbon-station:nth-of-type(3) { left: 0; top: auto; bottom: 26%; }
+  .ribbon-station:nth-of-type(4) { right: 0; left: auto; bottom: 0; }
+  .ribbon-station small { font-size: .52rem; letter-spacing: .08em; }
+  .ribbon-station strong { font-size: 1.1rem; }
+  .ribbon-station em { display: none; }
+  .visual-index { top: 1.1rem; left: 1.2rem; }
+}
+/* disposizione regolare: quattro riquadri a scala, spazi identici */
+.ribbon-map { inset: 0; width: 100%; height: 100%; }
+.strategy-ribbon { --sh: clamp(6.4rem, 11vh, 8rem); inset: clamp(4.4rem, 9vh, 5.6rem) clamp(1.4rem, 3vw, 2.6rem) clamp(4.6rem, 9vh, 5.8rem); }
+.ribbon-station { width: 42%; height: var(--sh); min-height: 0; right: auto; bottom: auto; padding: 0 clamp(1rem, 1.6vw, 1.4rem); justify-content: center; }
+.ribbon-station:nth-of-type(1) { left: 0; top: 0; }
+.ribbon-station:nth-of-type(2) { left: 58%; top: calc((100% - var(--sh)) / 3); }
+.ribbon-station:nth-of-type(3) { left: 0; top: calc((100% - var(--sh)) * 2 / 3); }
+.ribbon-station:nth-of-type(4) { left: 58%; top: calc(100% - var(--sh)); }
+@media (max-width: 999px) {
+  .strategy-ribbon { --sh: 3.7rem; inset: 3rem 1rem 3.4rem; }
+  .ribbon-station { width: 44%; height: var(--sh); padding: 0 .75rem; }
+  .ribbon-station:nth-of-type(2), .ribbon-station:nth-of-type(4) { left: 56%; }
+  .ribbon-station:nth-of-type(1) { top: 0; } .ribbon-station:nth-of-type(3) { top: calc((100% - var(--sh)) * 2 / 3); bottom: auto; }
+  .ribbon-station strong { margin-top: .2rem; }
+  .visual-index { top: 1rem; }
+}
+.ribbon-map { z-index: 1; }
+.ribbon-station { z-index: 3; isolation: isolate; background: #16130f !important; }
+.ribbon-station.is-active { background: #221b16 !important; }
+.ribbon-station.is-complete, .ribbon-station.is-active { opacity: 1; }

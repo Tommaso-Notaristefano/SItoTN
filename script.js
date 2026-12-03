@@ -174,7 +174,30 @@ const contactSphere = contactCanvas && new SignalSphere(contactCanvas, { count: 
 
 const strategyRibbon = document.querySelector('#strategy-ribbon');
 const ribbonStations = [...document.querySelectorAll('[data-ribbon-stage]')];
-const ribbonOffsets = [.78, .51, .25, 0];
+let ribbonOffsets = [.78, .51, .25, 0];
+// La linea collega esattamente il centro dei quattro riquadri, su ogni schermo
+const layoutRibbon = () => {
+  if (!strategyRibbon || ribbonStations.length < 4) return;
+  const svg = strategyRibbon.querySelector('.ribbon-map');
+  const box = strategyRibbon.getBoundingClientRect();
+  if (!svg || !box.width) return;
+  const pts = ribbonStations.map((st) => ({ x: st.offsetLeft + st.offsetWidth / 2, y: st.offsetTop + st.offsetHeight / 2 }));
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], mx = (a.x + b.x) / 2;
+    d += ` C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.querySelectorAll('path').forEach((p) => p.setAttribute('d', d));
+  const first = ribbonStations[0];
+  const stub = (first.offsetWidth / 2 + 24) / (box.width * 1.6);
+  ribbonOffsets = [1 - Math.min(.3, stub), 2 / 3, 1 / 3, 0];
+  setRibbonStage(Number(strategyRibbon.dataset.stage || 0));
+};
+addEventListener('resize', () => requestAnimationFrame(layoutRibbon));
+addEventListener('load', layoutRibbon);
+document.fonts && document.fonts.ready.then(layoutRibbon);
 const setRibbonStage = (stage) => {
   if (!strategyRibbon) return;
   strategyRibbon.dataset.stage = stage;

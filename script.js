@@ -350,3 +350,48 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   addEventListener('resize', request);
   update();
 })();
+
+// Servizi: su mobile la sezione resta ferma e i riquadri scorrono in orizzontale mentre si scorre in verticale
+(() => {
+  const pin = document.querySelector('.service-pin');
+  if (!pin) return;
+  const sticky = pin.querySelector('.service-pin-sticky');
+  const track = pin.querySelector('.service-bento');
+  const mq = window.matchMedia('(max-width: 999px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let distance = 0, top = 0, ticking = false;
+
+  const measure = () => {
+    if (!mq.matches || reduce.matches) {
+      pin.classList.remove('is-pinned');
+      pin.style.height = '';
+      track.style.removeProperty('--pin-x');
+      return;
+    }
+    pin.classList.add('is-pinned');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const cards = [...track.children];
+    const total = cards.reduce((s, c) => s + c.offsetWidth, 0) + gap * (cards.length - 1);
+    distance = Math.max(0, total - sticky.clientWidth + parseFloat(getComputedStyle(sticky).paddingLeft) * 2);
+    top = Math.max(64, (window.innerHeight - sticky.offsetHeight) / 2);
+    sticky.style.setProperty('--pin-top', top + 'px');
+    pin.style.height = (sticky.offsetHeight + distance) + 'px';
+    update();
+  };
+
+  const update = () => {
+    ticking = false;
+    if (!pin.classList.contains('is-pinned')) return;
+    const scrolled = top - pin.getBoundingClientRect().top;
+    const p = distance ? Math.min(1, Math.max(0, scrolled / distance)) : 0;
+    track.style.setProperty('--pin-x', (-p * distance).toFixed(1) + 'px');
+    sticky.style.setProperty('--pin-p', p.toFixed(3));
+  };
+
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', measure);
+  mq.addEventListener('change', measure);
+  window.addEventListener('load', measure);
+  document.fonts && document.fonts.ready.then(measure);
+  measure();
+})();

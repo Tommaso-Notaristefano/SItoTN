@@ -941,3 +941,13 @@ p { text-wrap: pretty; }
   .service-card-data .data-viz { display: none; }
 }
 @media (max-width: 999px) { .services-swipe { display: block; } }
+
+/* ===== SERVIZI: scorrimento orizzontale guidato dallo scroll (mobile) ===== */
+@media (max-width: 999px) {
+  .service-pin { position: relative; }
+  .service-pin-sticky { position: sticky; top: var(--pin-top, 5rem); overflow: hidden; margin-inline: -1rem; padding-inline: 1rem; }
+  .service-pin.is-pinned .service-bento { overflow: visible; scroll-snap-type: none; padding: 0 0 1rem; margin: 0; will-change: transform; transform: translate3d(var(--pin-x, 0px), 0, 0); }
+  .services-swipe { display: flex; align-items: center; gap: .9rem; margin: 0 0 1rem; }
+  .services-progress { position: relative; flex: 1; max-width: 9rem; height: 2px; border-radius: 2px; background: rgba(15,13,11,.14); overflow: hidden; }
+  .services-progress b { position: absolute; inset: 0; background: #c8623f; transform-origin: left; transform: scaleX(var(--pin-p, 0)); }
+}

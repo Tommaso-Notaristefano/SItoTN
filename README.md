@@ -1,4 +1,4 @@
-# Sito Tommaso Notaristefano — Social Media Strategist
+# Sito Tommaso Notaristefano — Social Media Manager
 
 Sito statico (HTML, CSS e JavaScript, senza build).
 

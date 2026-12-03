@@ -289,3 +289,6 @@
 @media (prefers-reduced-motion: reduce) { .is-spot * { animation: none !important; } }
 .scene-feed .tile:nth-child(3n+1) .tile-fill { transform-origin: left center; }
 .scene-feed .tile:nth-child(3n) .tile-fill { transform-origin: right center; }
+.svx-fork { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.svx-fork-grid { margin-top: clamp(2rem, 4vw, 3rem); }
+.svx-choice { min-height: 14rem; }

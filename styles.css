@@ -1058,3 +1058,21 @@ p { text-wrap: pretty; }
 .services .text-button { color: #a3462a; }
 .hero-bottom p strong { color: var(--bone); font-weight: 600; }
 .hero-bottom { margin-left: 0; }
+
+/* =====================================================================
+   RESPIRO: meno vuoto, più contenuto (rapporto testo / spazio più equilibrato)
+   ===================================================================== */
+.manifesto { min-height: 0; padding: clamp(4.5rem, 8vw, 8rem) 0; }
+.system-section { padding-top: clamp(4.5rem, 8vw, 8rem); }
+.services, .projects, .fit-section, .diagnostic, .contact { padding: clamp(4.5rem, 8vw, 8rem) 0; }
+.page-hero { padding: clamp(7.5rem, 12vw, 10rem) 0 clamp(3rem, 6vw, 5rem); }
+.page-section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.page-section-head { margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.page-cta { padding: clamp(4.5rem, 8vw, 7rem) 0; }
+.split { gap: clamp(1.5rem, 3vw, 3rem); }
+.faq-item summary { padding: 1.15rem 0; }
+.faq-title { margin: 0; font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .faq-title { font-size: 2.4rem; }
+}

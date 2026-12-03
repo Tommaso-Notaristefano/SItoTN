@@ -1135,3 +1135,13 @@ p { text-wrap: pretty; }
 .services-title { white-space: nowrap; font-size: clamp(2.4rem, 6.2vw, 6.6rem); }
 .services-intro { max-width: 40rem; }
 @media (max-width: 760px) { .services-title { white-space: normal; } }
+
+/* menu: le tre pagine al centro, "Parliamone" resta a destra come azione */
+@media (min-width: 821px) {
+  .site-nav { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr repeat(3, auto) 1fr; align-items: center; gap: .25rem; padding: 0 .45rem; pointer-events: none; }
+  .site-nav a { pointer-events: auto; }
+  .site-nav a:first-child { grid-column: 2; }
+  .site-nav .nav-cta { grid-column: 5; justify-self: end; }
+}
+/* pagina attuale: sottolineatura arancione ben visibile */
+.site-nav a[aria-current="page"]:not(.nav-cta)::after { content: ""; position: absolute; left: .95rem; right: .95rem; bottom: .3rem; height: 2px; margin: 0; border-radius: 2px; background: var(--coral); transform: none; }

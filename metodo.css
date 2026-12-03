@@ -165,3 +165,8 @@
 @media (max-width: 860px) { .mx-compare-stage > .section-shell { width: calc(100% - 2.4rem); } }
 @media (min-width: 861px) { .mx-hero .svx-cue { display: none; } }
 .mx-n3 em { font-family: var(--serif); font-size: 1.15em; color: var(--coral); }
+@media (max-width: 860px) {
+  .mx-hero { align-content: center; padding-bottom: 1.2rem; }
+  .mx-hero .svx-cue { position: relative; left: auto; bottom: auto; justify-self: center; margin-top: 2.2rem; transform: none; gap: .5rem; }
+  .mx-hero .svx-cue i { height: 2.6rem; }
+}

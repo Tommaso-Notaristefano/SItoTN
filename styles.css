@@ -951,3 +951,6 @@ p { text-wrap: pretty; }
   .services-progress { position: relative; flex: 1; max-width: 9rem; height: 2px; border-radius: 2px; background: rgba(15,13,11,.14); overflow: hidden; }
   .services-progress b { position: absolute; inset: 0; background: #c8623f; transform-origin: left; transform: scaleX(var(--pin-p, 0)); }
 }
+@media (max-width: 999px) {
+  .service-pin.is-pinned .service-card.reveal { opacity: 1; filter: none; transform: none; transition: none; }
+}

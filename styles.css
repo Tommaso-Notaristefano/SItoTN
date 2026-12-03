@@ -880,3 +880,32 @@ p { text-wrap: pretty; }
 .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: -.01em; text-transform: none; padding-left: .75rem; border-left: 1px solid rgba(239,230,216,.28); line-height: 1.2; }
 .footer-brand .brand-mark { height: 2.8rem; }
 .footer-brand .brand-name { font-size: 1.7rem; }
+
+/* ===== SERVIZI: contenuto dei riquadri ===== */
+.service-list { position: relative; z-index: 2; list-style: none; margin: 2.2rem 0 2.4rem; padding: 0; display: grid; }
+.service-list li { display: flex; align-items: baseline; gap: 1rem; padding: .85rem 0; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 16%, transparent); font-size: .98rem; line-height: 1.35; }
+.service-list li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.service-list:not(.is-numbered) li::before { content: ""; flex: none; width: .4rem; height: .4rem; border-radius: 50%; background: #c8623f; transform: translateY(-.1rem); }
+.service-card-accent .service-list:not(.is-numbered) li::before { background: #0f0d0b; }
+.service-list.is-numbered li { font-size: clamp(1.05rem, 1.4vw, 1.3rem); padding: 1.05rem 0; }
+.service-list b { flex: none; width: 2rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; color: #c8623f; }
+.service-card .service-who { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.35; opacity: .9; }
+.service-card-media .media-lines { display: none; }
+.service-card-data .data-viz { height: 3rem; margin-top: 1.6rem; opacity: .8; }
+.service-card h3 { margin-top: auto; }
+.service-card h3 { margin: clamp(2rem, 4vw, 3.4rem) 0 1.2rem; }
+.service-list { margin: 1.8rem 0 0; }
+.service-card .service-who { margin-top: auto; padding-top: 1.6rem; }
+.service-card-large .service-list.is-numbered li { padding: 1.35rem 0; }
+@media (min-width: 821px) {
+  .service-card-data { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "top top" "title list" "desc list" "who viz"; column-gap: clamp(2rem, 5vw, 5rem); align-content: start; margin-left: 0; min-height: 0; }
+  .service-card-data .service-top { grid-area: top; }
+  .service-card-data h3 { grid-area: title; align-self: end; }
+  .service-card-data > p:not(.service-who) { grid-area: desc; }
+  .service-card-data .service-list { grid-area: list; margin-top: clamp(2rem, 4vw, 3.4rem); align-self: start; }
+  .service-card-data .service-who { grid-area: who; align-self: end; }
+  .service-card-data .data-viz { grid-area: viz; align-self: end; }
+}
+@media (min-width: 821px) {
+  .service-card-large .service-who { font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: 1.15; max-width: 20ch; letter-spacing: -.01em; }
+}

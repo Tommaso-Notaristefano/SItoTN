@@ -1145,3 +1145,6 @@ p { text-wrap: pretty; }
 }
 /* pagina attuale: sottolineatura arancione ben visibile */
 .site-nav a[aria-current="page"]:not(.nav-cta)::after { content: ""; position: absolute; left: .95rem; right: .95rem; bottom: .3rem; height: 2px; margin: 0; border-radius: 2px; background: var(--coral); transform: none; }
+/* Parliamone: pulsante d'azione arancione */
+.nav-cta { color: #fff !important; background: var(--coral) !important; }
+.nav-cta:hover { background: #d4714d !important; }

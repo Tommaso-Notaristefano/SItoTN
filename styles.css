@@ -1076,3 +1076,7 @@ p { text-wrap: pretty; }
   .split { grid-template-columns: 1fr; }
   .faq-title { font-size: 2.4rem; }
 }
+
+/* piccoli titoli arancioni: più grandi e leggibili */
+.kicker, .section-tag { gap: .8rem; font-size: clamp(.95rem, 1.1vw, 1.08rem); font-weight: 600; letter-spacing: -.005em; line-height: 1.3; }
+.kicker::before, .section-tag::before { width: .5rem; height: .5rem; flex: none; }

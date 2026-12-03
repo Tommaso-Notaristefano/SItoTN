@@ -174,3 +174,4 @@
 @media (max-width: 860px) {
   .mx-hero #hero-canvas { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 34%, rgba(0,0,0,.31) 50%, rgba(0,0,0,.31) 70%, #000 88%); mask-image: linear-gradient(180deg, #000 0, #000 34%, rgba(0,0,0,.31) 50%, rgba(0,0,0,.31) 70%, #000 88%); }
 }
+.mx-chapter .svx-who span { font-size: .82rem; }

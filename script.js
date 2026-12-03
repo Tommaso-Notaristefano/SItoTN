@@ -62,6 +62,9 @@ class SignalSphere {
       distribution: ['#dd8a68', '#efe6d8'],
       data: ['#efe6d8', '#e6b9a2']
     };
+    const forced = new URLSearchParams(location.search).get('forma');
+    this.shape = (options.main && forced) || options.shape || 'sphere';
+    this.time = 0;
     this.points = this.makePoints();
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.host);
@@ -77,14 +80,81 @@ class SignalSphere {
 
   makePoints() {
     const points = [];
-    const phi = Math.PI * (3 - Math.sqrt(5));
-    for (let index = 0; index < this.count; index += 1) {
-      const y = 1 - (index / (this.count - 1)) * 2;
-      const radius = Math.sqrt(1 - y * y);
-      const theta = phi * index;
-      points.push({ x: Math.cos(theta) * radius, y, z: Math.sin(theta) * radius, seed: Math.random() });
+    const add = (x, y, z, extra = {}) => points.push({ x, y, z, seed: Math.random(), ...extra });
+    const shape = this.shape;
+    if (shape === 'wave') {
+      // Una superficie di puntini che ondeggia: il pensiero che diventa movimento
+      this.tilt = .62;
+      const n = 17;
+      for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
+        add((i / (n - 1) - .5) * 2.5, 0, (j / (n - 1) - .5) * 2.5, { gx: (i / (n - 1) - .5) * 2.5, gz: (j / (n - 1) - .5) * 2.5 });
+      }
+    } else if (shape === 'torus') {
+      // Un anello continuo: il ciclo che non si interrompe
+      this.tilt = 1.02;
+      const U = 34, V = 8, R = .78, r = .3;
+      for (let i = 0; i < U; i += 1) for (let j = 0; j < V; j += 1) {
+        const u = (i / U) * Math.PI * 2 + (j % 2) * (Math.PI / U), v = (j / V) * Math.PI * 2;
+        add((R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u));
+      }
+    } else if (shape === 'spiral') {
+      // Una galassia a spirale: tutto converge verso un centro, una direzione
+      this.tilt = 1.08;
+      const arms = 3, per = 62;
+      for (let a = 0; a < arms; a += 1) for (let i = 0; i < per; i += 1) {
+        const t = i / per, ang = a * (Math.PI * 2 / arms) + t * 5.2 + (Math.random() - .5) * .28;
+        const rad = .08 + t * 1.02 + (Math.random() - .5) * .07;
+        add(Math.cos(ang) * rad, (Math.random() - .5) * .1 * (1 - t), Math.sin(ang) * rad);
+      }
+      for (let i = 0; i < 26; i += 1) { const ang = Math.random() * Math.PI * 2, rad = Math.random() * .18; add(Math.cos(ang) * rad, (Math.random() - .5) * .12, Math.sin(ang) * rad); }
+    } else if (shape === 'cube') {
+      // Una griglia ordinata nello spazio: un sistema, ogni pezzo al suo posto
+      this.tilt = .5;
+      const n = 6;
+      for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) for (let k = 0; k < n; k += 1) {
+        add((i / (n - 1) - .5) * 1.25, (j / (n - 1) - .5) * 1.25, (k / (n - 1) - .5) * 1.25);
+      }
+    } else if (shape === 'helix') {
+      // Una doppia elica: l'identità del brand, il suo DNA
+      this.tilt = .12;
+      const n = 46;
+      for (let i = 0; i < n; i += 1) {
+        const t = i / (n - 1), ang = t * Math.PI * 4.2, y = (t - .5) * 2.2;
+        add(Math.cos(ang) * .48, y, Math.sin(ang) * .48);
+        add(Math.cos(ang + Math.PI) * .48, y, Math.sin(ang + Math.PI) * .48);
+        if (i % 3 === 0) for (let k = 1; k < 4; k += 1) { const f = k / 4 * 2 - 1; add(Math.cos(ang) * .48 * f, y, Math.sin(ang) * .48 * f, { rung: true }); }
+      }
+    } else if (shape === 'orbits') {
+      // Quattro piccoli mondi su un'orbita: i quattro servizi, un unico sistema
+      this.tilt = .95;
+      const per = 34, phi = Math.PI * (3 - Math.sqrt(5));
+      for (let c = 0; c < 4; c += 1) {
+        const ca = c * Math.PI / 2, cx = Math.cos(ca) * .82, cz = Math.sin(ca) * .82;
+        for (let i = 0; i < per; i += 1) {
+          const y = 1 - (i / (per - 1)) * 2, rr = Math.sqrt(1 - y * y), th = phi * i;
+          add(cx + Math.cos(th) * rr * .24, y * .24, cz + Math.sin(th) * rr * .24);
+        }
+      }
+      for (let i = 0; i < 60; i += 1) { const a = i / 60 * Math.PI * 2; add(Math.cos(a) * .82, 0, Math.sin(a) * .82, { ring: true }); }
+    } else {
+      const phi = Math.PI * (3 - Math.sqrt(5));
+      for (let index = 0; index < this.count; index += 1) {
+        const y = 1 - (index / (this.count - 1)) * 2;
+        const radius = Math.sqrt(1 - y * y);
+        const theta = phi * index;
+        add(Math.cos(theta) * radius, y, Math.sin(theta) * radius);
+      }
     }
     return points;
+  }
+
+  animate() {
+    if (this.shape !== 'wave') return;
+    const t = this.time, px = this.pointer.x * 1.25, pz = -this.pointer.y * 1.25, act = Math.min(1, Math.hypot(this.pointer.x, this.pointer.y) * 1.6);
+    this.points.forEach((p) => {
+      const d = Math.hypot(p.gx - px, p.gz - pz);
+      p.y = Math.sin(p.gx * 2.1 + t * 1.1) * .13 + Math.cos(p.gz * 2.6 + t * .8) * .1 - Math.cos(d * 5 - t * 3.2) * Math.exp(-d * 1.6) * .22 * act;
+    });
   }
 
   resize() {
@@ -100,8 +170,9 @@ class SignalSphere {
   setMode(mode) { this.mode = mode; }
 
   project(point) {
-    const cosY = Math.cos(this.rotation + this.pointer.x * .3);
-    const sinY = Math.sin(this.rotation + this.pointer.x * .3);
+    const spin = this.shape === 'wave' ? Math.sin(this.rotation * .35) * .35 + .55 : this.rotation + this.pointer.x * .3;
+    const cosY = Math.cos(spin);
+    const sinY = Math.sin(spin);
     const cosX = Math.cos(this.tilt + this.pointer.y * .18);
     const sinX = Math.sin(this.tilt + this.pointer.y * .18);
     const x1 = point.x * cosY - point.z * sinY;
@@ -109,7 +180,7 @@ class SignalSphere {
     const y1 = point.y * cosX - z1 * sinX;
     const z2 = point.y * sinX + z1 * cosX;
     const perspective = 2.75 / (3.25 - z2);
-    const radius = Math.min(this.width, this.height) * .33;
+    const radius = Math.min(this.width, this.height) * .33 * (this.shape === 'wave' ? 1.05 : this.shape === 'orbits' ? 1.15 : 1);
     return {
       x: this.width * .69 + x1 * radius * perspective,
       y: this.height * .48 + y1 * radius * perspective,
@@ -123,7 +194,8 @@ class SignalSphere {
     this.ctx.clearRect(0, 0, this.width, this.height);
     this.pointer.x += (this.targetPointer.x - this.pointer.x) * .04;
     this.pointer.y += (this.targetPointer.y - this.pointer.y) * .04;
-    if (!reducedMotion) this.rotation += this.speed;
+    if (!reducedMotion) { this.rotation += this.speed; this.time += .016; }
+    this.animate();
     const projected = this.points.map((point) => this.project(point));
     const [accent, neutral] = this.palette[this.mode];
 
@@ -169,7 +241,7 @@ class SignalSphere {
 
 const heroCanvas = document.querySelector('#hero-canvas');
 const contactCanvas = document.querySelector('#contact-canvas');
-const heroSphere = heroCanvas && new SignalSphere(heroCanvas);
+const heroSphere = heroCanvas && new SignalSphere(heroCanvas, { main: true, shape: heroCanvas.dataset.shape });
 const contactSphere = contactCanvas && new SignalSphere(contactCanvas, { count: 70, speed: -.0014, alpha: .55 });
 
 const strategyRibbon = document.querySelector('#strategy-ribbon');

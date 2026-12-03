@@ -1080,3 +1080,7 @@ p { text-wrap: pretty; }
 /* piccoli titoli arancioni: più grandi e leggibili */
 .kicker, .section-tag { gap: .8rem; font-size: clamp(.95rem, 1.1vw, 1.08rem); font-weight: 600; letter-spacing: -.005em; line-height: 1.3; }
 .kicker::before, .section-tag::before { width: .5rem; height: .5rem; flex: none; }
+/* "La realtà": ancora più compatta */
+.manifesto { padding: clamp(3rem, 5vw, 5rem) 0; }
+.manifesto-copy { margin-top: 2.2rem; }
+@media (max-width: 999px) { .manifesto-title { margin-top: 1.6rem; } }

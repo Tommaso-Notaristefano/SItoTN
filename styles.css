@@ -1056,3 +1056,4 @@ p { text-wrap: pretty; }
 .home-more { display: inline-block; margin-top: 1.4rem; }
 .services-intro p { margin: 0; }
 .services .text-button { color: #a3462a; }
+.hero-bottom p strong { color: var(--bone); font-weight: 600; }

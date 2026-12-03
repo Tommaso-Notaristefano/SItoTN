@@ -1130,3 +1130,8 @@ p { text-wrap: pretty; }
 .ribbon-station { z-index: 3; isolation: isolate; background: #16130f !important; }
 .ribbon-station.is-active { background: #221b16 !important; }
 .ribbon-station.is-complete, .ribbon-station.is-active { opacity: 1; }
+/* Come posso aiutarti: titolo su una riga, sottotitolo subito sotto */
+.services-head { grid-template-columns: 1fr; gap: 1.4rem; align-items: start; }
+.services-title { white-space: nowrap; font-size: clamp(2.4rem, 6.2vw, 6.6rem); }
+.services-intro { max-width: 40rem; }
+@media (max-width: 760px) { .services-title { white-space: normal; } }

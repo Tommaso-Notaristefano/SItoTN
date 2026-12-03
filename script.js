@@ -8,7 +8,8 @@ window.addEventListener('load', () => {
   }, reducedMotion ? 0 : 900);
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const yearEl = document.querySelector('#year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
@@ -27,7 +28,7 @@ const progress = document.querySelector('#page-progress');
 const updateProgress = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   const value = max > 0 ? scrollY / max : 0;
-  progress.style.transform = `scaleY(${value})`;
+  if (progress) progress.style.transform = `scaleY(${value})`;
 };
 addEventListener('scroll', updateProgress, { passive: true });
 updateProgress();
@@ -166,13 +167,16 @@ class SignalSphere {
   };
 }
 
-const heroSphere = new SignalSphere(document.querySelector('#hero-canvas'));
-const contactSphere = new SignalSphere(document.querySelector('#contact-canvas'), { count: 70, speed: -.0014, alpha: .55 });
+const heroCanvas = document.querySelector('#hero-canvas');
+const contactCanvas = document.querySelector('#contact-canvas');
+const heroSphere = heroCanvas && new SignalSphere(heroCanvas);
+const contactSphere = contactCanvas && new SignalSphere(contactCanvas, { count: 70, speed: -.0014, alpha: .55 });
 
 const strategyRibbon = document.querySelector('#strategy-ribbon');
 const ribbonStations = [...document.querySelectorAll('[data-ribbon-stage]')];
 const ribbonOffsets = [.78, .51, .25, 0];
 const setRibbonStage = (stage) => {
+  if (!strategyRibbon) return;
   strategyRibbon.dataset.stage = stage;
   strategyRibbon.style.setProperty('--ribbon-offset', ribbonOffsets[stage]);
   ribbonStations.forEach((station) => {
@@ -195,8 +199,10 @@ const stepObserver = new IntersectionObserver((entries) => {
     const stage = Number(entry.target.dataset.stage);
     document.querySelectorAll('.system-step').forEach((step) => step.classList.toggle('is-active', step === entry.target));
     setRibbonStage(stage);
-    document.querySelector('#stage-index').textContent = stageNames[stage];
-    document.querySelector('#stage-caption').textContent = stageCaptions[stage];
+    const stageIndex = document.querySelector('#stage-index');
+    const stageCaption = document.querySelector('#stage-caption');
+    if (stageIndex) stageIndex.textContent = stageNames[stage];
+    if (stageCaption) stageCaption.textContent = stageCaptions[stage];
   });
 }, { threshold: .55 });
 const systemSteps = [...document.querySelectorAll('.system-step')];
@@ -207,6 +213,7 @@ const systemVisual = document.querySelector('.system-visual');
 let fadeFrame = 0;
 const updateSystemStepFade = () => {
   fadeFrame = 0;
+  if (!systemVisual) return;
   if (!compactSystem.matches) {
     systemSteps.forEach((step) => {
       step.style.removeProperty('--step-pass');
@@ -287,15 +294,15 @@ document.querySelectorAll('.channel-link').forEach((button) => {
 
 const contactDialog = document.querySelector('#contact-dialog');
 document.querySelectorAll('.channel-link').forEach((button) => button.addEventListener('click', () => {
-  if (!openChannel(button.dataset.channel)) contactDialog.showModal();
+  if (!openChannel(button.dataset.channel)) contactDialog?.showModal();
 }));
-document.querySelector('.dialog-close').addEventListener('click', () => contactDialog.close());
-contactDialog.addEventListener('click', (event) => {
+document.querySelector('.dialog-close')?.addEventListener('click', () => contactDialog.close());
+contactDialog?.addEventListener('click', (event) => {
   const box = contactDialog.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) contactDialog.close();
 });
 
-document.querySelector('#qualify-form').addEventListener('submit', async (event) => {
+document.querySelector('#qualify-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const needs = data.getAll('need');
@@ -334,7 +341,7 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   const update = () => {
     ticking = false;
     header.classList.toggle('is-scrolled', scrollY > 24);
-    if (reducedMotion) return;
+    if (reducedMotion || !heroCopy) return;
     const p = Math.min(Math.max(scrollY / innerHeight, 0), 1);
     heroCopy.style.setProperty('--hero-shift', `${p * -60}px`);
     heroCopy.style.setProperty('--hero-scale', String(1 - p * .06));

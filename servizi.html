@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f0d0b">
-  <meta name="description" content="Strategia e gestione social, consulenza strategica, video e format, Meta Ads. Puglia e tutta Italia.">
+  <meta name="description" content="Strategia e gestione social, consulenza strategica, video e format, Meta Ads. Scegli la frase che ti somiglia e scopri come posso aiutarti.">
   <title>Servizi — Tommaso Notaristefano</title>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Servizi — Tommaso Notaristefano">
-  <meta property="og:description" content="Strategia e gestione social, consulenza strategica, video e format, Meta Ads. Puglia e tutta Italia.">
+  <meta property="og:description" content="Strategia e gestione social, consulenza strategica, video e format, Meta Ads. Scegli la frase che ti somiglia e scopri come posso aiutarti.">
   <meta property="og:url" content="https://tommasonotaristefanosmm.it/servizi.html">
   <meta property="og:image" content="https://tommasonotaristefanosmm.it/assets/brand/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,9 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="servizi.css">
 </head>
-<body class="subpage">
+<body class="subpage svx-page">
   <div class="progress-rail" aria-hidden="true"><span id="page-progress"></span></div>
+  <div class="svx-backdrop" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Home">
@@ -41,73 +43,158 @@
     </nav>
   </header>
 
+  <nav class="svx-index" aria-label="Capitoli dei servizi"><a href="#cap-1" data-i="0"><b>01</b><span>Strategia</span></a><a href="#cap-2" data-i="1"><b>02</b><span>Consulenza</span></a><a href="#cap-3" data-i="2"><b>03</b><span>Video</span></a><a href="#cap-4" data-i="3"><b>04</b><span>Meta Ads</span></a></nav>
+
   <main id="top">
-    <section class="page-hero">
-      <div class="page-hero-glow" aria-hidden="true"></div>
+    <section class="svx-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="section-shell svx-hero-inner">
+        <div class="kicker">Servizi</div>
+        <h1 class="svx-hero-title"><span class="w" style="--d:0">Dal</span> <span class="w" style="--d:1">pensiero</span><br><em><span class="w" style="--d:2">all’esecuzione.</span></em></h1>
+        <p class="svx-hero-intro">Quattro modi per dare una direzione ai tuoi social. Scegli il tuo punto di partenza, oppure scorri e scoprili tutti.</p>
+      </div>
+      <a class="svx-cue" href="#bivio"><span>Scorri per entrare</span><i></i></a>
+    </section>
+
+    <section class="svx-fork" id="bivio">
       <div class="section-shell">
-        <div class="kicker reveal">Servizi</div>
-        <h1 class="page-title reveal">Dal pensiero<br><em>all’esecuzione.</em></h1>
-        <p class="page-intro reveal">Puoi affidarmi l’intero ecosistema social oppure coinvolgermi nel punto in cui oggi perdi più energia, coerenza o opportunità. Ogni servizio segue il metodo Senso.</p>
-        <a class="text-button reveal" href="metodo.html">Scopri il metodo Senso</a>
+        <div class="section-tag dark reveal">Partiamo da te</div>
+        <h2 class="section-heading dark reveal">Quale di queste frasi<br><em>ti somiglia di più?</em></h2>
+        <div class="svx-fork-grid">
+          <button class="svx-choice reveal" type="button" data-target="cap-1" data-index="0">
+            <span class="svx-choice-n">01</span>
+            <strong>“Non ho tempo per i social.”</strong>
+            <span class="svx-choice-sub">Tra lavoro e clienti, non ci sto dietro.</span>
+            <span class="svx-choice-go">Strategia e gestione</span>
+          </button>
+          <button class="svx-choice reveal" type="button" data-target="cap-2" data-index="1">
+            <span class="svx-choice-n">02</span>
+            <strong>“Non so se sto facendo bene.”</strong>
+            <span class="svx-choice-sub">I social li seguo io, ma vado a tentativi.</span>
+            <span class="svx-choice-go">Consulenza strategica</span>
+          </button>
+          <button class="svx-choice reveal" type="button" data-target="cap-3" data-index="2">
+            <span class="svx-choice-n">03</span>
+            <strong>“Nessuno nota quello che pubblico.”</strong>
+            <span class="svx-choice-sub">Pubblico, ma i miei contenuti passano inosservati.</span>
+            <span class="svx-choice-go">Video e format</span>
+          </button>
+          <button class="svx-choice reveal" type="button" data-target="cap-4" data-index="3">
+            <span class="svx-choice-n">04</span>
+            <strong>“Le sponsorizzate non mi portano clienti.”</strong>
+            <span class="svx-choice-sub">Le ho provate, ma ho solo speso soldi.</span>
+            <span class="svx-choice-go">Meta Ads</span>
+          </button>
+        </div>
+        <p class="svx-fork-note reveal">Tocca la frase: ti porto dritto alla soluzione.</p>
       </div>
     </section>
 
-    <section class="page-section page-light">
-      <div class="section-shell svc-list">
-        <article class="svc-row svc-dark reveal">
-          <div class="svc-head">
-            <div class="svc-top"><span>01</span><b>Direzione completa</b></div>
+    <div class="svx-chapters">
+    <section class="svx-chapter tone-ink" id="cap-1" data-tone="ink" data-i="0">
+      <div class="svx-stage">
+        <div class="section-shell svx-grid">
+          <div class="svx-copy">
+            <div class="svx-tag"><span>01</span>Direzione completa</div>
+            <p class="svx-quote">“Non ho tempo per i social.”</p>
             <h2>Strategia e gestione social</h2>
-            <p class="svc-desc">Affidi a me tutta la comunicazione social. Costruisco la strategia, la trasformo in contenuti, li pubblico, curo la community e ogni mese miglioro il sistema in base ai risultati.</p>
-            <p class="svc-who">Per chi vuole affidare tutta la comunicazione social a un’unica regia.</p>
-            <p class="svc-platforms">Instagram · TikTok</p>
+            <p class="svx-desc">Affidi a me tutta la comunicazione social. Costruisco la strategia, la trasformo in contenuti, li pubblico, curo la community e ogni mese miglioro il sistema in base ai risultati.</p>
+            <ul class="svx-include"><li>Analisi di brand, mercato e competitor</li><li>Posizionamento e tono di voce</li><li>Piano editoriale e rubriche</li><li>Produzione e pubblicazione</li><li>Gestione della community</li><li>Report e ottimizzazione mensile</li></ul>
+            <p class="svx-who">Per chi vuole affidare tutta la comunicazione a un’unica regia.</p>
           </div>
-          <div class="svc-include">
-            <h3>Cosa include</h3>
-            <ul><li>Analisi di brand, mercato e competitor</li><li>Posizionamento e tono di voce</li><li>Piano editoriale mensile e rubriche ricorrenti</li><li>Produzione e pubblicazione dei contenuti</li><li>Gestione della community</li><li>Report mensile e ottimizzazione continua</li></ul>
+          <div class="svx-visual">
+        <div class="scene scene-feed">
+          <div class="scene-labels"><span class="lab-before">Prima: post a caso</span><span class="lab-after">Dopo: un’identità</span><span class="lab-format" aria-live="polite"><b></b><i></i></span></div>
+          <div class="device"><div class="screen">
+            <div class="ig-top"><img src="assets/brand/favicon.svg" alt=""><div><b>il_tuo_brand</b><i></i><i class="short"></i></div></div>
+            <div class="ig-bio"><span></span><span></span></div>
+            <div class="ig-grid"><span class="tile" data-name="Reel" data-why="Per farti conoscere" style="--dx:12;--dy:-41;--r:-3;--s:0.7;--c:#3b82f6"><span class="tile-fill t-ink fx-reel"><i class="fx-play"></i><small>Dietro le quinte</small><span class="fx-bar"><i></i></span><span class="fx-ico fx-ico-reel"></span><span class="fx-tag">Reel</span></span></span><span class="tile" data-name="Carosello" data-why="Per farti salvare" style="--dx:-52;--dy:45;--r:6;--s:0.7;--c:#f2c94c"><span class="tile-fill t-cream fx-carousel"><span class="fx-slides"><span><em>5 errori<br>da evitare</em></span><span><b class="fx-n2">01</b><em>Pubblicare<br>a caso</em></span><span><b class="fx-n2">02</b><em>Inseguire<br>i trend</em></span></span><span class="fx-dots"><i></i><i></i><i></i></span><span class="fx-ico fx-ico-car"></span><span class="fx-tag">Carosello</span></span></span><span class="tile" data-name="Citazione" data-why="Per farti ricordare" style="--dx:23;--dy:14;--r:-25;--s:0.8;--c:#a855f7"><span class="tile-fill t-terra fx-quote"><b class="fx-q">“</b><em>Meno<br>rumore.</em><span class="fx-tag">Citazione</span></span></span><span class="tile" data-name="Tutorial" data-why="Per essere utile" style="--dx:-61;--dy:-49;--r:-1;--s:1.25;--c:#22c55e"><span class="tile-fill t-cream fx-tutorial"><em>Come<br>si fa</em><span class="fx-steps"><i></i><i></i><i></i></span><span class="fx-tag">Tutorial</span></span></span><span class="tile" data-name="Rubrica" data-why="Per farti aspettare" style="--dx:-53;--dy:-30;--r:-23;--s:1.25;--c:#ec4899"><span class="tile-fill t-ink fx-series"><em>Il metodo<br><i>Senso</i></em><span class="fx-ep">Ep. 04</span><span class="fx-tag">Rubrica</span></span></span><span class="tile" data-name="Prima e dopo" data-why="Per dimostrare" style="--dx:-55;--dy:45;--r:8;--s:0.7;--c:#f97316"><span class="tile-fill t-split fx-beforeafter"><span class="fx-half a">Prima</span><span class="fx-half b">Dopo</span><span class="fx-handle"></span><span class="fx-tag">Prima e dopo</span></span></span><span class="tile" data-name="Reel racconto" data-why="Per emozionare" style="--dx:-13;--dy:20;--r:12;--s:0.7;--c:#14b8a6"><span class="tile-fill t-terra fx-reel"><i class="fx-play"></i><small>La mia storia</small><span class="fx-bar"><i></i></span><span class="fx-ico fx-ico-reel"></span><span class="fx-tag">Reel racconto</span></span></span><span class="tile" data-name="Domanda e risposta" data-why="Per aprire il dialogo" style="--dx:31;--dy:-54;--r:-14;--s:0.7;--c:#ef4444"><span class="tile-fill t-cream fx-faq"><b class="fx-big">?</b><small>Me lo chiedete<br>in tanti</small><span class="fx-tag">Q&amp;A</span></span></span><span class="tile" data-name="Caso studio" data-why="Per convincere" style="--dx:-36;--dy:-23;--r:-2;--s:0.8;--c:#6366f1"><span class="tile-fill t-ink fx-case"><em>Da zero<br>a <i>brand</i></em><span class="fx-up">+ clienti</span><span class="fx-tag">Caso studio</span></span></span></div>
+          </div></div>
+        </div>
           </div>
-        </article>
-        <article class="svc-row svc-accent reveal">
-          <div class="svc-head">
-            <div class="svc-top"><span>02</span><b>Chiarezza</b></div>
-            <h2>Consulenza strategica</h2>
-            <p class="svc-desc">Analizzo il tuo progetto e ti consegno una diagnosi documentata con una roadmap concreta: cosa fare, in che ordine e perché. Tu o il tuo team la mettete in pratica con un metodo chiaro.</p>
-            <p class="svc-who">Per chi ha un team interno o gestisce da sé e vuole un metodo.</p>
-            <p class="svc-platforms">Audit · Roadmap</p>
-          </div>
-          <div class="svc-include">
-            <h3>Cosa include</h3>
-            <ul><li>Audit di profili, contenuti e risultati</li><li>Analisi di concorrenti e pubblico</li><li>Strategia e piano d’azione su misura</li><li>Sessione 1:1 per spiegare il percorso</li><li>Documento operativo da seguire</li></ul>
-          </div>
-        </article>
-        <article class="svc-row svc-graphite reveal">
-          <div class="svc-head">
-            <div class="svc-top"><span>03</span><b>Produzione</b></div>
-            <h2>Video, grafiche e format</h2>
-            <p class="svc-desc">Dalla prima idea al montaggio: contenuti nativi, curati e pensati per funzionare nel linguaggio di ogni piattaforma. Format riconoscibili che fanno ricordare il tuo brand.</p>
-            <p class="svc-who">Per chi vuole contenuti riconoscibili, non solo belli.</p>
-            <p class="svc-platforms">Reel · Caroselli · Stories</p>
-          </div>
-          <div class="svc-include">
-            <h3>Cosa include</h3>
-            <ul><li>Concept e ideazione dei format</li><li>Script e storyboard</li><li>Riprese e montaggio verticale</li><li>Grafiche, copertine e caroselli</li><li>Linea visiva coerente</li></ul>
-          </div>
-        </article>
-        <article class="svc-row svc-graphite reveal">
-          <div class="svc-head">
-            <div class="svc-top"><span>04</span><b>Performance</b></div>
-            <h2>Meta Ads</h2>
-            <p class="svc-desc">Campagne su Instagram e Facebook collegate a obiettivi commerciali reali: contatti, vendite, prenotazioni. Testiamo pubblici e creatività e investiamo dove i numeri dicono che funziona.</p>
-            <p class="svc-who">Per chi vuole risultati misurabili: contatti, vendite, prenotazioni.</p>
-            <p class="svc-platforms">Instagram · Facebook</p>
-          </div>
-          <div class="svc-include">
-            <h3>Cosa include</h3>
-            <ul><li>Strategia di campagna e obiettivi</li><li>Definizione dei pubblici</li><li>Creatività e copy per le inserzioni</li><li>Test A/B e ottimizzazione</li><li>Report chiari sui risultati</li></ul>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
+    <section class="svx-chapter tone-terra" id="cap-2" data-tone="terra" data-i="1">
+      <div class="svx-stage">
+        <div class="section-shell svx-grid">
+          <div class="svx-copy">
+            <div class="svx-tag"><span>02</span>Chiarezza</div>
+            <p class="svx-quote">“Non so se sto facendo bene.”</p>
+            <h2>Consulenza strategica</h2>
+            <p class="svx-desc">Analizzo il tuo progetto e ti consegno una diagnosi documentata con una roadmap concreta: cosa fare, in che ordine e perché. Tu o il tuo team la mettete in pratica.</p>
+            <ul class="svx-include"><li>Audit di profili, contenuti e risultati</li><li>Analisi di concorrenti e pubblico</li><li>Piano d’azione su misura</li><li>Sessione 1:1 di restituzione</li><li>Documento operativo da seguire</li></ul>
+            <p class="svx-who">Per chi gestisce da sé o ha un team interno e vuole un metodo.</p>
+          </div>
+          <div class="svx-visual">
+        <div class="scene scene-audit">
+          <div class="doc">
+            <div class="doc-head"><span>Audit</span><b>Il tuo profilo</b></div>
+            <ul class="doc-rows"><li style="--i:0"><span>Posizionamento</span><b data-v="Da definire">Da definire</b></li><li style="--i:1"><span>Pubblico</span><b data-v="Chiaro">Chiaro</b></li><li style="--i:2"><span>Contenuti</span><b data-v="Da migliorare">Da migliorare</b></li><li style="--i:3"><span>Frequenza</span><b data-v="Irregolare">Irregolare</b></li><li style="--i:4"><span>Conversioni</span><b data-v="Da misurare">Da misurare</b></li></ul>
+            <div class="doc-road">
+              <div class="doc-road-title">Roadmap</div>
+              <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="road-guide" d="M10 55 C 80 55, 90 15, 150 30 S 240 10, 290 14" pathLength="1"/><path class="road-live" d="M10 55 C 80 55, 90 15, 150 30 S 240 10, 290 14" pathLength="1"/></svg>
+              <div class="doc-steps"><span>Mese 1</span><span>Mese 2</span><span>Mese 3</span></div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svx-chapter tone-graphite" id="cap-3" data-tone="graphite" data-i="2">
+      <div class="svx-stage">
+        <div class="section-shell svx-grid">
+          <div class="svx-copy">
+            <div class="svx-tag"><span>03</span>Produzione</div>
+            <p class="svx-quote">“Nessuno nota quello che pubblico.”</p>
+            <h2>Video, grafiche e format</h2>
+            <p class="svx-desc">Dalla prima idea al montaggio: contenuti nativi, curati e pensati per il linguaggio di ogni piattaforma. Format riconoscibili che fanno ricordare il tuo brand.</p>
+            <ul class="svx-include"><li>Concept e ideazione dei format</li><li>Script e storyboard</li><li>Riprese e montaggio verticale</li><li>Grafiche, copertine e caroselli</li><li>Linea visiva coerente</li></ul>
+            <p class="svx-who">Per chi vuole contenuti riconoscibili, non solo belli.</p>
+          </div>
+          <div class="svx-visual">
+        <div class="scene scene-video">
+          <div class="device"><div class="screen">
+            <div class="reel-bar"><i></i></div>
+            <div class="reel-img" style="background-image:url(assets/gianluca.webp)"></div>
+            <div class="reel-shade"></div>
+            <div class="reel-caps"><span class="cap1">Hook</span><span class="cap2">Racconto</span><span class="cap3">Chiamata all’azione</span></div>
+            <div class="reel-ui"><b>il_tuo_brand</b><span>Format originale · Episodio 1</span></div>
+          </div></div>
+          <div class="timeline"><div class="clips"><span class="clip" style="--i:0;--o:140"></span><span class="clip" style="--i:1;--o:-90"></span><span class="clip" style="--i:2;--o:200"></span><span class="clip" style="--i:3;--o:-160"></span><span class="clip" style="--i:4;--o:110"></span><span class="clip" style="--i:5;--o:-60"></span></div><i class="playhead"></i></div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svx-chapter tone-deep" id="cap-4" data-tone="deep" data-i="3">
+      <div class="svx-stage">
+        <div class="section-shell svx-grid">
+          <div class="svx-copy">
+            <div class="svx-tag"><span>04</span>Performance</div>
+            <p class="svx-quote">“Le sponsorizzate non mi portano clienti.”</p>
+            <h2>Meta Ads</h2>
+            <p class="svx-desc">Campagne su Instagram e Facebook collegate a obiettivi reali: contatti, vendite, prenotazioni. Testiamo pubblici e creatività e investiamo dove i numeri dicono che funziona.</p>
+            <ul class="svx-include"><li>Strategia di campagna e obiettivi</li><li>Definizione dei pubblici</li><li>Creatività e copy delle inserzioni</li><li>Test A/B e ottimizzazione</li><li>Report chiari sui risultati</li></ul>
+            <p class="svx-who">Per chi vuole risultati misurabili, non solo visualizzazioni.</p>
+          </div>
+          <div class="svx-visual">
+        <div class="scene scene-ads">
+          <div class="dash">
+            <div class="dash-head"><span>Campagna</span><b>Esempio illustrativo</b></div>
+            <div class="dash-chart"><div class="dash-bars"><span style="--h:22"></span><span style="--h:30"></span><span style="--h:26"></span><span style="--h:42"></span><span style="--h:55"></span><span style="--h:63"></span><span style="--h:80"></span><span style="--h:92"></span></div>
+              <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path class="ads-line" d="M5 110 C 60 104, 90 92, 130 78 S 210 40, 295 12" pathLength="1"/></svg></div>
+            <div class="kpi"><span>Contatti</span><i class="kpi-up"><b></b></i><em>↑</em></div>
+            <div class="kpi"><span>Costo per contatto</span><i class="kpi-down"><b></b></i><em>↓</em></div>
+            <div class="kpi"><span>Pubblico giusto</span><i class="kpi-up"><b></b></i><em>↑</em></div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
 
     <section class="page-section">
       <div class="section-shell">
@@ -115,22 +202,31 @@
           <div class="section-tag reveal">Come iniziamo</div>
           <h2 class="section-heading reveal">Tre passi.<br><em>Nessuna sorpresa.</em></h2>
         </div>
-        <div class="how"><div class="how-step reveal"><span>01</span><h3>Call conoscitiva</h3><p>Mi racconti il tuo progetto, i tuoi obiettivi e cosa non sta funzionando. Capiamo insieme se posso esserti utile.</p></div><div class="how-step reveal"><span>02</span><h3>Proposta su misura</h3><p>Ti preparo una proposta con il servizio più adatto, le priorità e l’investimento. Niente pacchetti preconfezionati.</p></div><div class="how-step reveal"><span>03</span><h3>Si parte</h3><p>Iniziamo dalla fase di Scoperta del metodo Senso e costruiamo la direzione del tuo profilo.</p></div></div>
+        <div class="how"><div class="how-step reveal"><span>01</span><h3>Call conoscitiva</h3><p>Mi racconti il progetto, gli obiettivi e cosa non sta funzionando. Capiamo insieme se posso esserti utile.</p></div><div class="how-step reveal"><span>02</span><h3>Proposta su misura</h3><p>Ti preparo una proposta con il servizio più adatto, le priorità e l’investimento. Niente pacchetti preconfezionati.</p></div><div class="how-step reveal"><span>03</span><h3>Si parte</h3><p>Iniziamo dalla fase di Scoperta del metodo Senso e costruiamo la direzione del tuo profilo.</p></div></div>
       </div>
     </section>
 
     <section class="page-section page-light">
       <div class="section-shell split">
         <div class="section-tag dark reveal">Domande frequenti</div>
-        <div class="faq"><details class="faq-item reveal"><summary>Lavori solo in Puglia?</summary><p>No. Sono in Puglia, ma lavoro con aziende e professionisti in tutta Italia, anche completamente da remoto.</p></details><details class="faq-item reveal"><summary>Su quali piattaforme lavori?</summary><p>Principalmente Instagram e TikTok per i contenuti, e Meta Ads (Instagram e Facebook) per le campagne sponsorizzate.</p></details><details class="faq-item reveal"><summary>Posso scegliere un solo servizio?</summary><p>Sì. Puoi affidarmi tutto oppure solo la parte in cui oggi perdi più energia: la strategia, i contenuti o le sponsorizzate.</p></details><details class="faq-item reveal"><summary>Quanto costa?</summary><p>Ogni proposta è costruita sul progetto. Nel modulo della pagina contatti trovi le fasce di investimento indicative, così partiamo già con le idee chiare.</p></details></div>
+        <div class="faq"><details class="faq-item reveal"><summary>Lavori solo in Puglia?</summary><p>No. Sono in Puglia, ma lavoro con aziende e professionisti in tutta Italia, anche completamente da remoto.</p></details><details class="faq-item reveal"><summary>Su quali piattaforme lavori?</summary><p>Principalmente Instagram e TikTok per i contenuti, e Meta Ads (Instagram e Facebook) per le campagne sponsorizzate.</p></details><details class="faq-item reveal"><summary>Posso scegliere un solo servizio?</summary><p>Sì. Puoi affidarmi tutto oppure solo la parte in cui oggi perdi più energia: la strategia, i contenuti o le sponsorizzate.</p></details><details class="faq-item reveal"><summary>Quanto costa?</summary><p>Ogni proposta è costruita sul progetto. Nella pagina contatti trovi le fasce di investimento indicative, così partiamo già con le idee chiare.</p></details></div>
       </div>
     </section>
 
-    <section class="page-cta">
-      <div class="section-shell page-cta-inner reveal">
-        <h2>Quale servizio fa <em>per te?</em></h2>
-        <p>Se non sei sicuro, partiamo da una call: in pochi minuti capiamo insieme da dove cominciare.</p>
-        <a class="button button-primary magnetic" href="contatti.html">Parliamone</a>
+    <section class="svx-final" id="percorso">
+      <div class="section-shell svx-final-grid">
+        <div>
+          <div class="section-tag reveal">Il tuo percorso</div>
+          <h2 class="section-heading reveal">Raccontami<br><em>la tua situazione.</em></h2>
+          <p class="svx-final-intro reveal">Scegli le frasi in cui ti riconosci e aggiungi due righe. Ti preparo il messaggio: devi solo inviarlo.</p>
+        </div>
+        <form class="svx-form reveal" id="svx-form">
+          <fieldset><legend>Mi riconosco in…</legend><div class="svx-chips"><label class="svx-chip"><input type="checkbox" name="situation" value="Non ho tempo per i social." data-index="0"><span>“Non ho tempo per i social.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Non so se sto facendo bene." data-index="1"><span>“Non so se sto facendo bene.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Nessuno nota quello che pubblico." data-index="2"><span>“Nessuno nota quello che pubblico.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Le sponsorizzate non mi portano clienti." data-index="3"><span>“Le sponsorizzate non mi portano clienti.”</span></label></div></fieldset>
+          <label><span>Nome e attività</span><input name="who" placeholder="Es. Maria, ristorante a Bari" required></label>
+          <label><span>Vuoi aggiungere qualcosa?</span><textarea name="more" placeholder="Facoltativo"></textarea></label>
+          <button class="button button-primary" type="submit">Prepara il messaggio su WhatsApp</button>
+          <p class="form-status" id="svx-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -153,5 +249,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="servizi.js"></script>
 </body>
 </html>

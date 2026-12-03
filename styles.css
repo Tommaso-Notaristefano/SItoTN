@@ -874,3 +874,9 @@ p { text-wrap: pretty; }
   .hero-copy { transform: none !important; opacity: 1 !important; }
   .case-media { scale: 1 !important; }
 }
+
+/* ===== LOGO TN ===== */
+.brand-mark { width: auto; height: 2.15rem; aspect-ratio: 662 / 744; border: 0; border-radius: 0; display: block; color: var(--cream, #efe6d8); }
+.brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: -.01em; text-transform: none; padding-left: .75rem; border-left: 1px solid rgba(239,230,216,.28); line-height: 1.2; }
+.footer-brand .brand-mark { height: 2.8rem; }
+.footer-brand .brand-name { font-size: 1.7rem; }

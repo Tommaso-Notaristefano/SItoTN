@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="servizi.css">
+  <link rel="stylesheet" href="servizi.css">
+  <link rel="stylesheet" href="metodo.css">
 </head>
 <body class="subpage svx-page">
   <div class="progress-rail" aria-hidden="true"><span id="page-progress"></span></div>
@@ -213,19 +215,53 @@
       </div>
     </section>
 
-    <section class="svx-final" id="percorso">
-      <div class="section-shell svx-final-grid">
-        <div>
-          <div class="section-tag reveal">Il tuo percorso</div>
-          <h2 class="section-heading reveal">Raccontami<br><em>la tua situazione.</em></h2>
-          <p class="svx-final-intro reveal">Scegli le frasi in cui ti riconosci e aggiungi due righe. Ti preparo il messaggio: devi solo inviarlo.</p>
+    <section class="contact" id="contatti">
+      <canvas id="contact-canvas" aria-hidden="true"></canvas>
+      <div class="section-shell contact-grid">
+        <div class="contact-copy reveal">
+          <div class="section-tag">Il prossimo segnale</div>
+          <h2 class="contact-title">Raccontami dove sei.<br><em>Disegniamo dove andare.</em></h2>
+          <p>Una prima call serve a capire se il problema è di strategia, contenuti, distribuzione o sistema. Nessuna proposta preconfezionata.</p>
+          <div class="contact-channels">
+            <button class="channel-link" type="button" data-channel="calendar"><span>Prenota una call</span><small>Google Calendar</small></button>
+            <button class="channel-link" type="button" data-channel="whatsapp"><span>Scrivimi su WhatsApp</span><small>Contatto diretto</small></button>
+            <button class="channel-link" type="button" data-channel="email"><span>Invia un’email</span><small>Per brief più completi</small></button>
+            <button class="channel-link" type="button" data-channel="instagram"><span>Instagram</span><small>Contenuti e backstage</small></button>
+          </div>
         </div>
-        <form class="svx-form reveal" id="svx-form">
-          <fieldset><legend>Mi riconosco in…</legend><div class="svx-chips"><label class="svx-chip"><input type="checkbox" name="situation" value="Non ho tempo per i social." data-index="0"><span>“Non ho tempo per i social.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Non so se sto facendo bene." data-index="1"><span>“Non so se sto facendo bene.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Nessuno nota quello che pubblico." data-index="2"><span>“Nessuno nota quello che pubblico.”</span></label><label class="svx-chip"><input type="checkbox" name="situation" value="Le sponsorizzate non mi portano clienti." data-index="3"><span>“Le sponsorizzate non mi portano clienti.”</span></label></div></fieldset>
-          <label><span>Nome e attività</span><input name="who" placeholder="Es. Maria, ristorante a Bari" required></label>
-          <label><span>Vuoi aggiungere qualcosa?</span><textarea name="more" placeholder="Facoltativo"></textarea></label>
-          <button class="button button-primary" type="submit">Prepara il messaggio su WhatsApp</button>
-          <p class="form-status" id="svx-status" role="status" aria-live="polite"></p>
+
+        <form class="qualify-form reveal" id="qualify-form">
+          <div class="form-head"><span>Project fit</span><b>2 min</b></div>
+          <h3>Prima della call, mettiamo a fuoco il progetto.</h3>
+          <label>
+            <span>Nome e attività</span>
+            <input name="identity" autocomplete="organization" placeholder="Chi sei e di cosa ti occupi?" required>
+          </label>
+          <fieldset>
+            <legend>Di cosa hai bisogno?</legend>
+            <div class="choice-grid">
+              <label><input type="checkbox" name="need" value="Strategia e gestione"><span>Strategia e gestione</span></label>
+              <label><input type="checkbox" name="need" value="Consulenza e audit"><span>Consulenza e audit</span></label>
+              <label><input type="checkbox" name="need" value="Contenuti"><span>Contenuti</span></label>
+              <label><input type="checkbox" name="need" value="Meta Ads"><span>Meta Ads</span></label>
+            </div>
+          </fieldset>
+          <label>
+            <span>Obiettivo principale</span>
+            <textarea name="goal" placeholder="Cosa vorresti cambiare nei prossimi mesi?" required></textarea>
+          </label>
+          <label>
+            <span>Investimento mensile previsto</span>
+            <select name="budget" required>
+              <option value="" selected disabled>Seleziona una fascia</option>
+              <option>500–900 €</option>
+              <option>1.000–1.500 €</option>
+              <option>Oltre 1.500 €</option>
+              <option>Da definire insieme</option>
+            </select>
+          </label>
+          <button class="button button-primary" type="submit">Prepara la richiesta</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>

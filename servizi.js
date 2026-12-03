@@ -76,7 +76,7 @@
   };
   document.querySelectorAll('.svx-choice').forEach((btn) => btn.addEventListener('click', () => {
     const ch = document.getElementById(btn.dataset.target);
-    const chip = document.querySelector(`.svx-chip input[data-index="${btn.dataset.index}"]`);
+    const chip = document.querySelectorAll('#qualify-form input[name="need"]')[btn.dataset.index];
     if (chip) chip.checked = true;
     if (ch) goTo(ch);
   }));
@@ -85,18 +85,4 @@
     goTo(document.querySelector(a.getAttribute('href')));
   }));
 
-  // Il finale: messaggio già pronto su WhatsApp
-  const form = document.querySelector('#svx-form');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const picks = data.getAll('situation');
-    const lines = ['Ciao Tommaso, ho visto la pagina dei servizi.', `Sono ${data.get('who')}.`];
-    if (picks.length) lines.push(`Mi riconosco in: ${picks.map((p) => `“${p}”`).join(' ')}`);
-    if (String(data.get('more') || '').trim()) lines.push(String(data.get('more')).trim());
-    lines.push('Possiamo sentirci?');
-    const status = document.querySelector('#svx-status');
-    const ok = typeof openChannel === 'function' && openChannel('whatsapp', lines.join('\n'));
-    status.textContent = ok ? 'Perfetto: ti ho aperto WhatsApp con il messaggio pronto, basta inviarlo.' : 'WhatsApp non è disponibile: scrivimi dalla pagina contatti.';
-  });
 })();

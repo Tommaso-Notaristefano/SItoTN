@@ -351,8 +351,7 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   update();
 })();
 
-// Servizi: su mobile la sezione resta ferma e i riquadri scorrono in orizzontale mentre si scorre in verticale,
-// fermandosi un attimo su ogni riquadro
+// Servizi: su mobile la sezione resta ferma e i riquadri scorrono in orizzontale mentre si scorre in verticale
 (() => {
   const pin = document.querySelector('.service-pin');
   if (!pin) return;
@@ -360,8 +359,9 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
   const track = pin.querySelector('.service-bento');
   const mq = window.matchMedia('(max-width: 999px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let stops = [], hold = 0, total = 0, distance = 0, top = 0, ticking = false;
-  const ease = (t) => t * t * (3 - 2 * t);
+  // Lentezza: quanti pixel di scroll verticale servono per 1 pixel di spostamento orizzontale
+  const SLOW = 2.2;
+  let distance = 0, top = 0, ticking = false;
 
   const measure = () => {
     if (!mq.matches || reduce.matches) {
@@ -371,39 +371,23 @@ document.querySelector('#qualify-form').addEventListener('submit', async (event)
       return;
     }
     pin.classList.add('is-pinned');
-    track.style.setProperty('--pin-x', '0px');
     const cards = [...track.children];
-    const view = sticky.clientWidth;
-    const first = cards[0].offsetLeft;
     const last = cards[cards.length - 1];
-    distance = Math.max(0, last.offsetLeft + last.offsetWidth - first - view + parseFloat(getComputedStyle(sticky).paddingLeft) * 2);
-    // ogni riquadro centrato nello schermo (il primo e l'ultimo allineati ai bordi)
-    stops = cards.map((c) => Math.min(distance, Math.max(0, c.offsetLeft - first + c.offsetWidth / 2 - view / 2 + parseFloat(getComputedStyle(sticky).paddingLeft))));
-    stops[0] = 0; stops[stops.length - 1] = distance;
-    hold = Math.round(window.innerHeight * 0.45);
-    const moves = stops.slice(1).reduce((s, x, i) => s + (x - stops[i]) * 1.15, 0);
-    total = moves + hold * stops.length;
+    const pad = parseFloat(getComputedStyle(sticky).paddingLeft) || 0;
+    distance = Math.max(0, last.offsetLeft + last.offsetWidth - cards[0].offsetLeft - sticky.clientWidth + pad * 2);
     top = Math.max(64, (window.innerHeight - sticky.offsetHeight) / 2);
     sticky.style.setProperty('--pin-top', top + 'px');
-    pin.style.height = (sticky.offsetHeight + total) + 'px';
+    pin.style.height = (sticky.offsetHeight + distance * SLOW) + 'px';
     update();
   };
 
   const update = () => {
     ticking = false;
     if (!pin.classList.contains('is-pinned')) return;
-    let y = Math.min(total, Math.max(0, top - pin.getBoundingClientRect().top));
-    let x = stops[stops.length - 1];
-    for (let i = 0; i < stops.length; i++) {
-      if (y <= hold) { x = stops[i]; break; }          // pausa sul riquadro i
-      y -= hold;
-      if (i === stops.length - 1) break;
-      const len = (stops[i + 1] - stops[i]) * 1.15;
-      if (y <= len) { x = stops[i] + (stops[i + 1] - stops[i]) * ease(len ? y / len : 1); break; }
-      y -= len;
-    }
-    track.style.setProperty('--pin-x', (-x).toFixed(1) + 'px');
-    sticky.style.setProperty('--pin-p', (distance ? x / distance : 0).toFixed(3));
+    const scrolled = top - pin.getBoundingClientRect().top;
+    const p = distance ? Math.min(1, Math.max(0, scrolled / (distance * SLOW))) : 0;
+    track.style.setProperty('--pin-x', (-p * distance).toFixed(1) + 'px');
+    sticky.style.setProperty('--pin-p', p.toFixed(3));
   };
 
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

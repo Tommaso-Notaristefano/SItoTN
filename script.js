@@ -1,12 +1,15 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.body.classList.add('is-loading');
-window.addEventListener('load', () => {
-  window.setTimeout(() => {
-    document.querySelector('.loader')?.classList.add('is-done');
-    document.body.classList.remove('is-loading');
-  }, reducedMotion ? 0 : 900);
-});
+if (document.querySelector('.loader') && !document.documentElement.classList.contains('no-intro')) {
+  document.body.classList.add('is-loading');
+  try { sessionStorage.setItem('tn-intro', '1'); } catch (e) {}
+  window.addEventListener('load', () => {
+    window.setTimeout(() => {
+      document.querySelector('.loader')?.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+    }, reducedMotion ? 0 : 500);
+  });
+}
 
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();

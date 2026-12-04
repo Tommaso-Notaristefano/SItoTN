@@ -312,3 +312,10 @@
 .svx-tag span { background: #b0502f; }
 .doc-road-title { color: rgba(15,13,11,.66); }
 .doc-steps { color: rgba(15,13,11,.68); }
+
+/* Telefono: alone scuro dietro il testo del primo schermo, la forma resta visibile dietro */
+@media (max-width: 760px) {
+  .svx-hero .kicker,
+  .svx-hero-title,
+  .svx-hero-intro { text-shadow: 0 0 26px rgba(15,13,11,.95), 0 0 12px rgba(15,13,11,.95), 0 0 4px rgba(15,13,11,1), 0 0 1px rgba(15,13,11,1); }
+}

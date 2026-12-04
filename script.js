@@ -31,7 +31,7 @@ const updateProgress = () => {
   if (progress) progress.style.transform = `scaleY(${value})`;
 };
 addEventListener('scroll', updateProgress, { passive: true });
-updateProgress();
+requestAnimationFrame(updateProgress);
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -75,7 +75,17 @@ class SignalSphere {
     });
     this.host.addEventListener('pointerleave', () => { this.targetPointer = { x: 0, y: 0 }; });
     this.resize();
-    this.draw();
+    // Disegna solo quando la tela è sullo schermo e la scheda è attiva: stesso effetto, meno lavoro per il telefono.
+    this.visible = false;
+    this.running = false;
+    new IntersectionObserver(([entry]) => { this.visible = entry.isIntersecting; this.wake(); }, { rootMargin: '120px' }).observe(this.canvas);
+    document.addEventListener('visibilitychange', () => this.wake());
+  }
+
+  wake() {
+    if (this.running || !this.visible || document.hidden) return;
+    this.running = true;
+    requestAnimationFrame(this.draw);
   }
 
   makePoints() {
@@ -200,23 +210,28 @@ class SignalSphere {
     const [accent, neutral] = this.palette[this.mode];
 
     this.ctx.lineWidth = 1;
+    const reach = Math.min(this.width, this.height) * .07, reach2 = reach * reach;
+    const buckets = [[], [], [], [], [], []];
     for (let a = 0; a < projected.length; a += 1) {
       const first = projected[a];
       for (let b = a + 1; b < projected.length; b += 1) {
         const second = projected[b];
         const dx = first.x - second.x;
         const dy = first.y - second.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance < Math.min(this.width, this.height) * .07 && Math.abs(first.z - second.z) < .36) {
-          const opacity = Math.max(0, (1 - distance / (Math.min(this.width, this.height) * .07)) * .13 * this.alpha);
-          this.ctx.strokeStyle = `rgba(239,230,216,${opacity})`;
-          this.ctx.beginPath();
-          this.ctx.moveTo(first.x, first.y);
-          this.ctx.lineTo(second.x, second.y);
-          this.ctx.stroke();
+        const d2 = dx * dx + dy * dy;
+        if (d2 < reach2 && Math.abs(first.z - second.z) < .36) {
+          const k = Math.min(5, Math.floor((1 - Math.sqrt(d2) / reach) * 6));
+          buckets[k].push(first.x, first.y, second.x, second.y);
         }
       }
     }
+    buckets.forEach((lines, k) => {
+      if (!lines.length) return;
+      this.ctx.strokeStyle = `rgba(239,230,216,${((k + .5) / 6) * .13 * this.alpha})`;
+      this.ctx.beginPath();
+      for (let i = 0; i < lines.length; i += 4) { this.ctx.moveTo(lines[i], lines[i + 1]); this.ctx.lineTo(lines[i + 2], lines[i + 3]); }
+      this.ctx.stroke();
+    });
 
     projected.sort((a, b) => a.z - b.z).forEach((point) => {
       const front = (point.z + 1) / 2;
@@ -235,7 +250,8 @@ class SignalSphere {
       }
     });
     this.ctx.globalAlpha = 1;
-    requestAnimationFrame(this.draw);
+    if (this.visible && !document.hidden) requestAnimationFrame(this.draw);
+    else this.running = false;
   };
 }
 

@@ -189,3 +189,6 @@
   .mx-rows li { padding: .7rem 0 .7rem 1rem; }
   .mx-rows li span { font-size: 1.05rem; }
 }
+
+/* Contrasto (accessibilità) */
+.sw-no { opacity: .7; }

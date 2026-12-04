@@ -1242,3 +1242,7 @@ p { text-wrap: pretty; }
 .form-status { text-align: center; }
 .form-status[data-tone="error"] { color: #f0a08a; }
 @media (max-width: 560px) { .qualify-form .field-pair { grid-template-columns: 1fr; } }
+
+/* ---------- Contrasto testi (accessibilità) ---------- */
+.footer-bottom { color: rgba(239,230,216,.62); }
+.services-swipe { opacity: .72; }

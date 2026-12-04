@@ -363,7 +363,7 @@ if (!reducedMotion && matchMedia('(pointer:fine)').matches) {
 // ---------------------------------------------------------------------------
 const CONTACTS = {
   whatsapp: '393347058479',   // solo cifre con prefisso internazionale, es. '393401234567'
-  email: '',      // es. 'ciao@tuodominio.it'
+  email: 'info@tommasonotaristefanosmm.it',      // es. 'ciao@tuodominio.it'
   instagram: 'notaristefanotommaso',  // nome utente senza @, es. 'tommaso.notaristefano'
   calendar: ''    // link completo della pagina di prenotazione Google Calendar
 };

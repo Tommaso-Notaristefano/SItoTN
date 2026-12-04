@@ -236,6 +236,17 @@
             <span>Nome e attività</span>
             <input name="identity" autocomplete="organization" placeholder="Chi sei e di cosa ti occupi?" required>
           </label>
+          <div class="field-pair">
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="Dove ti rispondo" required>
+            </label>
+            <label>
+              <span>Telefono <i>facoltativo</i></span>
+              <input type="tel" name="phone" autocomplete="tel" placeholder="Se preferisci una chiamata">
+            </label>
+          </div>
+          <label class="hp" aria-hidden="true"><span>Sito web</span><input name="website" tabindex="-1" autocomplete="off"></label>
           <fieldset>
             <legend>Di cosa hai bisogno?</legend>
             <div class="choice-grid">
@@ -260,7 +271,8 @@
             </select>
           </label>
           <label class="consent"><input type="checkbox" name="privacy" required><span>Ho letto e accetto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>. I dati servono solo a rispondere alla mia richiesta.</span></label>
-          <button class="button button-primary" type="submit">Prepara la richiesta</button>
+          <button class="button button-primary" type="submit">Invia la richiesta</button>
+          <button class="form-alt" type="button" data-send="whatsapp">Preferisci WhatsApp? <b>Invia lì</b></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>

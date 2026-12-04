@@ -397,31 +397,62 @@ contactDialog?.addEventListener('click', (event) => {
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) contactDialog.close();
 });
 
-document.querySelector('#qualify-form')?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const needs = data.getAll('need');
-  const message = [
+(() => {
+  const form = document.querySelector('#qualify-form');
+  if (!form) return;
+  const status = form.querySelector('#form-status');
+  const submit = form.querySelector('[type="submit"]');
+  const loadedAt = Date.now();
+  const read = () => {
+    const data = new FormData(form);
+    return {
+      identity: data.get('identity'), email: data.get('email'), phone: data.get('phone') || '',
+      needs: data.getAll('need'), goal: data.get('goal'), budget: data.get('budget'),
+      privacy: data.get('privacy') === 'on', website: data.get('website') || '',
+      elapsed: Date.now() - loadedAt, page: location.pathname
+    };
+  };
+  const whatsappText = (d) => [
     'Ciao Tommaso, vorrei prenotare una call conoscitiva.',
-    `Sono: ${data.get('identity')}.`,
-    `Mi interessa: ${needs.length ? needs.join(', ') : 'una valutazione del progetto'}.`,
-    `Obiettivo: ${data.get('goal')}.`,
-    `Investimento mensile previsto: ${data.get('budget')}.`
+    `Sono: ${d.identity}.`,
+    `Mi interessa: ${d.needs.length ? d.needs.join(', ') : 'una valutazione del progetto'}.`,
+    `Obiettivo: ${d.goal}.`,
+    `Investimento mensile previsto: ${d.budget}.`
   ].join('\n');
-  const status = document.querySelector('#form-status');
-  // Invio diretto: prima WhatsApp, poi email. Se nessuno è configurato, copia il brief.
-  if (openChannel('whatsapp', message) || openChannel('email', message)) {
-    status.textContent = 'Perfetto: ti ho aperto il messaggio già compilato, basta inviarlo.';
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(message);
-    status.textContent = 'Richiesta copiata. Ora scegli WhatsApp, email o prenotazione.';
-  } catch {
-    status.textContent = 'Brief pronto. Collegheremo l’invio al tuo canale preferito.';
-  }
-  contactDialog.showModal();
-});
+  const say = (text, tone = '') => { status.textContent = text; status.dataset.tone = tone; };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const d = read();
+    submit.disabled = true;
+    const label = submit.textContent;
+    submit.textContent = 'Invio in corso…';
+    say('');
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || res.status);
+      form.reset();
+      form.classList.add('is-sent');
+      say(`Richiesta inviata. Ti rispondo entro 24 ore lavorative a ${d.email}.`, 'ok');
+    } catch {
+      say('Non sono riuscito a inviare la richiesta. Riprova tra poco oppure usa WhatsApp qui sotto.', 'error');
+    } finally {
+      submit.disabled = false;
+      submit.textContent = label;
+    }
+  });
+
+  // Pulsante secondario: stessi controlli del modulo (email esclusa), poi WhatsApp precompilato.
+  form.querySelector('[data-send="whatsapp"]')?.addEventListener('click', () => {
+    const email = form.elements.email;
+    email.required = false;
+    const valid = form.reportValidity();
+    email.required = true;
+    if (!valid) return;
+    if (openChannel('whatsapp', whatsappText(read()))) say('Ti ho aperto WhatsApp con il messaggio già compilato: basta inviarlo.', 'ok');
+  });
+})();
 
 
 // ---------------------------------------------------------------------------

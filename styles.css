@@ -1175,3 +1175,13 @@ p { text-wrap: pretty; }
 .brand-mark { aspect-ratio: auto; height: 1.5rem; width: auto; }
 .footer-brand .brand-mark { height: 1.95rem; }
 .loader-mark { font-family: var(--sans); font-weight: 700; letter-spacing: -.06em; font-size: 1.9rem; }
+
+/* Quattro segnali: intro centrata */
+.system-intro.sxa { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+.sxa .section-tag { justify-content: center; width: auto; align-self: center; margin-inline: auto; }
+.sxa h2 { margin: 1.4rem 0 0; font-size: clamp(2.8rem, 6.4vw, 6.6rem); line-height: .98; }
+.sxa h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -.02em; }
+.sxa p { max-width: 34rem; margin: 1.8rem auto 0; color: var(--muted); font-size: clamp(1.02rem, 1.25vw, 1.15rem); line-height: 1.6; }
+.sxa-btn { margin-top: 1.8rem; padding: .85rem 1.5rem; border: 1px solid rgba(239,230,216,.25); border-radius: 999px; color: var(--bone); font-size: .92rem; font-weight: 500; transition: background .3s, border-color .3s; }
+.sxa-btn::after { content: " →"; color: var(--coral); }
+.sxa-btn:hover { background: rgba(239,230,216,.06); border-color: rgba(239,230,216,.45); }

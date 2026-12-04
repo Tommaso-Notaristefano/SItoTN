@@ -1191,3 +1191,7 @@ p { text-wrap: pretty; }
 .projects-head.pb h2 { margin: 1.3rem 0 0; font-size: clamp(2.4rem, 5vw, 5.2rem); line-height: 1; }
 .projects-head.pb h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -.02em; }
 .projects-head.pb > p { max-width: 40rem; margin: 1.8rem 0 0; padding-top: 1.3rem; border-top: 1px solid rgba(239,230,216,.16); color: var(--muted); }
+
+/* Meno spazio nero tra Progetti e il contatto */
+.projects { padding-bottom: clamp(2rem, 3.5vw, 3.5rem); }
+.projects + .contact { margin-top: clamp(.5rem, 1vw, 1rem); }

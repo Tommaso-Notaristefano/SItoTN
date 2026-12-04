@@ -1168,3 +1168,7 @@ p { text-wrap: pretty; }
 @media (max-width: 820px) {
   .site-header { top: .75rem; width: calc(100% - 1.75rem); height: 3.6rem; padding: 0 .6rem 0 1.15rem; }
 }
+
+/* Logo: nome nel carattere moderno */
+.brand-name { font-family: var(--sans); font-size: 1.18rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
+.footer-brand .brand-name { font-size: 1.5rem; }

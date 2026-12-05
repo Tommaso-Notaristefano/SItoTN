@@ -1249,3 +1249,6 @@ p { text-wrap: pretty; }
 /* ---------- Contrasto testi (accessibilità) ---------- */
 .footer-bottom { color: rgba(239,230,216,.62); }
 .services-swipe { opacity: .72; }
+
+/* Pulsante Parliamone: stesso stile delle voci del menu */
+.site-nav .nav-cta { font-size: .84rem; font-weight: 600 !important; letter-spacing: .16em; text-transform: uppercase; }

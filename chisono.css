@@ -42,7 +42,7 @@
 @media (max-width: 900px) {
   .ab-hero-grid, .ab-story, .ab-why-grid { grid-template-columns: 1fr; }
   .ab-photo { max-width: 26rem; }
-  .ab-hero .ab-photo { order: -1; max-width: 26rem; width: 100%; }
+  .ab-hero .ab-photo { order: 2; max-width: 26rem; width: 100%; }
   .ab-photo-side { order: 2; }
 }
 @media (max-width: 560px) {

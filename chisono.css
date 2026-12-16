@@ -138,3 +138,10 @@
   .ab-questions span { opacity: 1; transform: none; animation: none !important; }
   .ab-intro strong { background-size: 100% 2px; transition: none; }
 }
+
+/* Perché lavoro così: titolo in alto come le altre sezioni */
+.ab-why { padding: clamp(3rem, 5.5vw, 4.8rem) 0; }
+.ab-why-head { margin-bottom: clamp(1.8rem, 3vw, 2.6rem); gap: 1rem; }
+.ab-why-head .section-heading { font-size: clamp(2.6rem, 4.8vw, 4.8rem); }
+.ab-why-grid { align-items: center; }
+.ab-why-copy > p:first-child { margin-top: 0; }

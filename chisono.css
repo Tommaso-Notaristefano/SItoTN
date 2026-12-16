@@ -42,12 +42,12 @@
 @media (max-width: 900px) {
   .ab-hero-grid, .ab-story, .ab-why-grid { grid-template-columns: 1fr; }
   .ab-photo { max-width: 26rem; }
-  .ab-hero .ab-photo { order: -1; max-width: 20rem; }
+  .ab-hero .ab-photo { order: -1; max-width: 26rem; width: 100%; }
   .ab-photo-side { order: 2; }
 }
 @media (max-width: 560px) {
   .ab-hero { padding-top: 7rem; }
-  .ab-hero .ab-photo { max-width: 15rem; }
+  .ab-hero .ab-photo { max-width: none; width: 100%; }
   .ab-numbers span { font-size: .82rem; }
 }
 

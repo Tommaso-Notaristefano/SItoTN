@@ -11,7 +11,7 @@
     }).filter(Boolean);
     items.forEach((it) => { it.el.textContent = '0' + it.suffix; });
     const run = () => {
-      const t0 = performance.now(), dur = 2800;
+      const t0 = performance.now(), dur = 1200;
       const tick = (t) => {
         const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         items.forEach((it) => { it.el.textContent = Math.round(it.n * e) + it.suffix; });
@@ -20,7 +20,7 @@
       requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(run, 400); }
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(run, 150); }
     }, { threshold: .35 });
     io.observe(numbers);
   }

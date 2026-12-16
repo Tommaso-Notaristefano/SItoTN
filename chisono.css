@@ -95,3 +95,49 @@
   #percorso .ab-numbers b { font-size: clamp(4rem, 6.5vw, 6.2rem); }
   #percorso .ab-numbers span { font-size: 1rem; }
 }
+
+/* Interazioni: domande che si sciolgono */
+.ab-questions.reveal { opacity: 1; filter: none; transform: none; }
+.ab-questions span { display: block; opacity: 0; filter: blur(12px); }
+.ab-questions.is-visible span { animation: ab-confuse 1.5s var(--ease-out) forwards; }
+.ab-questions.is-visible span:nth-child(1) { animation-delay: .25s; }
+.ab-questions.is-visible span:nth-child(2) { animation-delay: .85s; }
+.ab-questions.is-visible span:nth-child(3) { animation-delay: 1.45s; }
+@keyframes ab-confuse {
+  0%   { opacity: 0;  filter: blur(12px); transform: translateX(-18px) skewX(-10deg); }
+  30%  { opacity: .55; filter: blur(6px);  transform: translateX(10px) skewX(5deg); }
+  55%  { opacity: .8; filter: blur(2.5px); transform: translateX(-5px) skewX(-2deg); }
+  75%  {               filter: blur(.8px); transform: translateX(2px); }
+  100% { opacity: 1;  filter: none;       transform: none; }
+}
+.ab-intro strong { background: linear-gradient(var(--coral), var(--coral)) no-repeat 0 100% / 0 2px; padding-bottom: 2px; transition: background-size 1s var(--ease-out); }
+.ab-intro.is-visible strong:nth-of-type(1) { background-size: 100% 2px; transition-delay: 2.5s; }
+.ab-intro.is-visible strong:nth-of-type(2) { background-size: 100% 2px; transition-delay: 3s; }
+
+/* Interazioni: numeri con tilt */
+.ab-numbers { perspective: 900px; }
+.ab-numbers .tilt-card { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); transform-style: preserve-3d; }
+.ab-numbers .tilt-card:hover { box-shadow: 0 1.4rem 3rem rgba(15,13,11,.1); }
+.ab-numbers b { font-variant-numeric: tabular-nums; }
+
+/* Interazioni: timeline Come lavoro */
+.ab-track { display: none; }
+@media (min-width: 1101px) {
+  .ab-track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; height: 16px; margin-bottom: 1.2rem; }
+  .ab-track::before, .ab-track-fill { content: ""; position: absolute; left: 0; top: 7px; height: 2px; border-radius: 2px; }
+  .ab-track::before { right: 0; background: var(--line-dark); }
+  .ab-track-fill { width: 0; background: var(--coral); box-shadow: 0 0 12px rgba(200,98,63,.45); }
+  .ab-track b { position: relative; width: 16px; height: 16px; margin-left: clamp(1.2rem, 2vw, 1.7rem); border-radius: 50%; border: 2px solid rgba(15,13,11,.22); background: var(--bone); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s var(--ease-out); }
+  .ab-track b.is-on { border-color: var(--coral); background: var(--coral); box-shadow: 0 0 0 6px rgba(200,98,63,.16); transform: scale(1.1); }
+}
+.tl-ready .how-step { transition: background .5s, border-color .5s, box-shadow .5s, opacity 1.1s var(--ease-out), transform 1.2s var(--ease-out), filter 1.1s var(--ease-out); }
+.tl-ready .how-step span, .tl-ready .how-step h3, .tl-ready .how-step p { transition: color .5s, opacity .5s; }
+.tl-ready .how-step:not(.is-on) { background: rgba(255,255,255,.14); }
+.tl-ready .how-step:not(.is-on) span { color: rgba(15,13,11,.22); }
+.tl-ready .how-step:not(.is-on) h3, .tl-ready .how-step:not(.is-on) p { opacity: .4; }
+.tl-ready .how-step.is-on { background: rgba(255,255,255,.55); border-color: rgba(200,98,63,.4); box-shadow: 0 1.2rem 2.6rem rgba(15,13,11,.07); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-questions span { opacity: 1; filter: none; animation: none !important; }
+  .ab-intro strong { background-size: 100% 2px; transition: none; }
+}

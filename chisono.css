@@ -73,3 +73,12 @@
 #come-lavoro .how-step span { font-size: 2.3rem; }
 #come-lavoro .how-step h3 { margin: 1rem 0 .5rem; font-size: 1.15rem; }
 #come-lavoro .how-step p { font-size: .95rem; }
+
+/* Il percorso: versione compatta */
+#percorso { padding: clamp(3rem, 5.5vw, 4.8rem) 0; }
+#percorso .page-section-head { gap: 1rem; margin-bottom: clamp(1.8rem, 3vw, 2.6rem); }
+#percorso .section-heading { font-size: clamp(2.6rem, 4.8vw, 4.8rem); }
+#percorso .ab-story-text p { font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.65; }
+#percorso .ab-numbers div { padding: 1.1rem 1.1rem; border-radius: 1.3rem; }
+#percorso .ab-numbers b { font-size: clamp(2.1rem, 3vw, 2.6rem); }
+#percorso .ab-numbers span { margin-top: .45rem; font-size: .85rem; }

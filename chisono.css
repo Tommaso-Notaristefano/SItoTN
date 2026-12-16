@@ -139,3 +139,8 @@
 .ab-why { padding: clamp(3rem, 5.5vw, 4.8rem) 0; }
 .ab-why-head { margin-bottom: clamp(1.8rem, 3vw, 2.6rem); }
 .ab-why-grid { align-items: center; }
+
+/* Mobile: foto hero più bassa, tagliata sopra e sotto */
+@media (max-width: 900px) {
+  .ab-hero .ab-photo img { aspect-ratio: 4 / 4.2; object-position: 50% 22%; }
+}
